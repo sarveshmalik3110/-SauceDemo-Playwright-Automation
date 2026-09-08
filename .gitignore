@@ -1,0 +1,8 @@
+node_modules/
+test-results/
+playwright-report/
+reports/
+screenshots/
+generated-pdfs/
+.env
+.DS_Store
