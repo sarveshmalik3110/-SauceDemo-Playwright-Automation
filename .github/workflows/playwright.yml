@@ -2,9 +2,9 @@ name: Playwright CI/CD
 
 on:
   push:
-    branches: [main, 'feature/**']
+    branches: ['feature/**']
   pull_request:
-    branches: [main]
+    branches: [feature/playwright-framework]
   schedule:
     - cron: '30 2 * * *'   # daily, 08:00 IST
   workflow_dispatch:
@@ -49,7 +49,7 @@ jobs:
           retention-days: 14
       - name: Prepare report for Pages
         id: pages
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && hashFiles('reports/html/index.html') != '' }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/feature/playwright-framework' && hashFiles('reports/html/index.html') != '' }}
         run: echo "has_report=true" >> "$GITHUB_OUTPUT"
       - name: Upload Pages artifact
         if: ${{ !cancelled() && steps.pages.outputs.has_report == 'true' }}
